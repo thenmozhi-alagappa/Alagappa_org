@@ -22,3 +22,11 @@ alagappa.org site and the Alagappa media Google Drive.
 - `src/pages/` – one file + one CSS file per page
 
 Icons are imported per-file (`@phosphor-icons/react/dist/csr/<Name>`) to keep bundles small.
+
+## Publishing (GitHub Pages)
+
+Run . It builds the site with  and force-pushes
+ to the  branch, which GitHub Pages serves at
+https://thenmozhi-alagappa.github.io/Alagappa_org/ . The build prefixes all  asset
+paths with the base and copies  to  so deep links work.
+For a custom domain (e.g. alagappa.org), build with  and add the domain in the repo's Pages settings.
