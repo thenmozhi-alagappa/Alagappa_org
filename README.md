@@ -25,8 +25,8 @@ Icons are imported per-file (`@phosphor-icons/react/dist/csr/<Name>`) to keep bu
 
 ## Publishing (GitHub Pages)
 
-Run . It builds the site with  and force-pushes
- to the  branch, which GitHub Pages serves at
-https://thenmozhi-alagappa.github.io/Alagappa_org/ . The build prefixes all  asset
-paths with the base and copies  to  so deep links work.
-For a custom domain (e.g. alagappa.org), build with  and add the domain in the repo's Pages settings.
+Run `npm run deploy`. It builds the site with `BASE_PATH=/Alagappa_org/` and force-pushes
+`dist/` to the `gh-pages` branch, which GitHub Pages serves at
+https://thenmozhi-alagappa.github.io/Alagappa_org/ . The build prefixes all `/public` asset
+paths with the base and copies `index.html` to `404.html` so deep links work.
+For a custom domain (e.g. alagappa.org), build with `BASE_PATH=/` and add the domain in the repo's Pages settings.
