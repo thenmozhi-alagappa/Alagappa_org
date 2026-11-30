@@ -41,7 +41,7 @@ const heroSlides = [
   },
   {
     image: "/media/montessori/10-xl.webp",
-    focus: "center 22%",
+    focus: "center 30%",
     sub: "Excellence in Education",
     title: <>Nurturing <em>Every Young Mind</em> to Lead</>,
     text: "From Montessori classrooms to professional colleges, every Alagappa student is enabled to realise their full potential.",

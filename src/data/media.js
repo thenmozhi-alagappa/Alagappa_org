@@ -945,8 +945,8 @@ export const media = {
     {
       "src": "/media/montessori/10.webp",
       "thumb": "/media/montessori/10-sm.webp",
-      "w": 1600,
-      "h": 1200,
+      "w": 1448,
+      "h": 1086,
       "title": "",
       "sub": "Digital Team",
       "orig": "Digital Team/IMG_1987.jpg"
