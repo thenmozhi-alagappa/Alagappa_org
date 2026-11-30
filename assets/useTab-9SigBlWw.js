@@ -1,0 +1,1 @@
+import{d as o}from"./react-DBXX_ZZS.js";function l(s,r){const[a,n]=o(),e=a.get("tab");return[s.includes(e)?e:r,c=>{const t=new URLSearchParams(a);t.set("tab",c),n(t,{replace:!1,preventScrollReset:!0})}]}export{l as u};
