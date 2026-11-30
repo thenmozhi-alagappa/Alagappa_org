@@ -76,6 +76,18 @@ export const campusPlaces = [
     href: "https://www.google.com/maps/place/Dr.+Umayal+Ramanathan+College+for+Women,+Karaikudi/data=!4m2!3m1!1s0x0:0xd6c5097e589ceab1",
     shape: { kind: "school", w: 96, d: 45, h: 40, wall: "#eef3fb", accent: "#3f6fb5", wing: { dx: 66, dy: -8, w: 36, d: 40, h: 32 } },
   },
+  {
+    id: "medical", n: 12, name: "Alagappa College of Medical Sciences & Research Institute", type: "Medical College", icon: "Hospital",
+    lat: 10.079076, lng: 78.7914123, pos: [22, -248],
+    href: "https://www.google.com/maps/place/Alagappa+College+of+Medical+Sciences+%26+Research+Institute/data=!4m7!3m6!1s0x3b006744eee93dcd:0x7886aa4d0c16afaa!8m2!3d10.079076!4d78.7914123",
+    shape: { kind: "school", w: 70, d: 46, h: 36, wall: "#f4f8fc", accent: "#d64534", medical: true },
+  },
+  {
+    id: "ritz", n: 13, name: "Ritz Bistro & Cafe", type: "Café & Restaurant", icon: "Coffee",
+    lat: 10.079003, lng: 78.7905492, pos: [-205, -120],
+    href: "https://www.google.com/maps/place/Ritz+Bistro+%26+Cafe/@10.079003,78.7905492,17z/data=!4m6!3m5!1s0x3b0067007db5b10b:0xff3e331ab9a9f82c!8m2!3d10.079003!4d78.7905492",
+    shape: { kind: "cafe", w: 32, d: 16, h: 10 },
+  },
 ];
 
 // Illustrative internal roads (metres, campus-local). Laid out between buildings.
@@ -104,6 +116,8 @@ export const signNames = {
   apaa: 'ALAGAPPA PERFORMING ARTS ACADEMY',
   smartstart: 'SMART START PLAY SCHOOL',
   urcw: 'DR. UMAYAL RAMANATHAN COLLEGE FOR WOMEN',
+  medical: 'ALAGAPPA COLLEGE OF MEDICAL SCIENCES',
+  ritz: 'RITZ BISTRO & CAFE',
 };
 
 // Guided "Campus Tour": the journey starts at the Trust Office and travels the
@@ -141,16 +155,28 @@ export const tourStops = [
     highlights: ["Lamp Lighting ceremony", "Community medical camps", "First-aid workshops"],
   },
   {
-    id: 'gym', photo: null,
-    tagline: 'Fit bodies, focused minds',
-    text: 'The campus fitness centre, supporting the health and wellbeing of our students and staff.',
-    highlights: ["On-campus fitness centre", "Health & wellbeing", "Open to the Alagappa community"],
+    id: 'ritz', photo: null,
+    tagline: 'Take a break on campus',
+    text: 'A bistro and café on the Alagappa campus — a relaxing stop for students, parents and visitors.',
+    highlights: ["Coffee, snacks & meals", "A relaxing spot for families", "Right beside the schools"],
+  },
+  {
+    id: 'medical', photo: null,
+    tagline: 'Healing the future',
+    text: "Part of Dr. Ramanathan Vairavan's mission to bring medical sciences education and research to Karaikudi.",
+    highlights: ["Medical sciences & research", "Dr. Vairavan's vision for healthcare education", "Beside the College of Nursing"],
   },
   {
     id: 'girls', photo: '/media/girls-school/03.webp',
     tagline: 'Empowering girls to lead',
     text: "Founded in 2014 to focus on girls' education — building skills, confidence and leadership.",
     highlights: ["State-level Silambam champions", "STEMIFON innovation competition", "Bharat Scouts & Guides"],
+  },
+  {
+    id: 'gym', photo: null,
+    tagline: 'Fit bodies, focused minds',
+    text: 'The campus fitness centre, supporting the health and wellbeing of our students and staff.',
+    highlights: ["On-campus fitness centre", "Health & wellbeing", "Open to the Alagappa community"],
   },
   {
     id: 'matric', photo: '/media/campus/03.webp',

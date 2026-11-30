@@ -228,6 +228,7 @@ export const lifeZones = [
   { x0: -12, x1: 28, y0: -176, y1: -156 },  // Nursing students
   { x0: 108, x1: 150, y0: -66, y1: -46 },   // Performing Arts dancers
   { x0: -264, x1: -226, y0: 44, y1: 72 },   // CBSE students
+  { x0: -226, x1: -168, y0: -134, y1: -102 },   // Ritz Bistro & Cafe + outdoor tables
 ];
 
 /* All life groups as depth-sorted scene items */

@@ -18,11 +18,13 @@ import { SkipBack } from "@phosphor-icons/react/dist/csr/SkipBack";
 import { SkipForward } from "@phosphor-icons/react/dist/csr/SkipForward";
 import { CheckCircle } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { NavigationArrow } from "@phosphor-icons/react/dist/csr/NavigationArrow";
+import { Hospital } from "@phosphor-icons/react/dist/csr/Hospital";
+import { Coffee } from "@phosphor-icons/react/dist/csr/Coffee";
 import { campusPlaces, campusRoads, campusBounds, tourStops, signNames } from "@/data/campusMap";
 import { campusLifeItems, lifeZones } from "./CampusLife";
 import "./campus-map.css";
 
-export const MAP_ICONS = { Bank, Student, Books, Trophy, Baby, Barbell, FirstAid, MaskHappy, PuzzlePiece, GraduationCap };
+export const MAP_ICONS = { Bank, Student, Books, Trophy, Baby, Barbell, FirstAid, MaskHappy, PuzzlePiece, GraduationCap, Hospital, Coffee };
 const byId = Object.fromEntries(campusPlaces.map((p) => [p.id, p]));
 
 /* ---------- isometric projection ----------
@@ -145,6 +147,31 @@ function Building({ place }) {
     parts.push(<Signboard key="sign" x0={bx0} y0={by0} along={0} width={48} top={10.5} height={6.5} text={sign} theme="gold" />);
     return <g>{parts}</g>;
   }
+  if (s.kind === "cafe") {
+    const x0 = x - s.w / 2, x1 = x + s.w / 2, y0 = y - s.d / 2;
+    parts.push(<Shadow key="sh" x={x} y={y} w={s.w} d={s.d} h={s.h} />);
+    parts.push(<Box key="b" x={x} y={y} w={s.w} d={s.d} h={s.h} wall="#fff4e6" roof="#7a3b2e" accent="#7a3b2e" />);
+    // striped awning over the south face
+    const n = 8, aw = s.w / n;
+    for (let i = 0; i < n; i++) {
+      const a0 = x0 + i * aw, a1 = a0 + aw;
+      parts.push(<polygon key={"aw" + i} points={poly([a0, y0, s.h - 3.4], [a1, y0, s.h - 3.4], [a1, y0 - 4, s.h - 5.8], [a0, y0 - 4, s.h - 5.8])} fill={i % 2 ? "#ffffff" : "#d64534"} />);
+    }
+    parts.push(<Signboard key="sg" x0={x0} y0={y0} along={3} width={s.w - 6} top={s.h - 0.6} height={2.6} text={sign} theme="gold" />);
+    // outdoor tables with umbrellas
+    [[x1 + 6, y0 + 2], [x1 + 13, y0 + 9], [x1 + 6, y0 + 15]].forEach(([tx, ty], i) => {
+      const [u, v] = iso(tx, ty, 0), [tu, tv] = iso(tx, ty, 2.2), [pu, pv] = iso(tx, ty, 7);
+      parts.push(
+        <g key={"t" + i}>
+          <ellipse cx={u} cy={v} rx="4" ry="2" fill="#00284a" opacity="0.12" />
+          <line x1={u} y1={v} x2={pu} y2={pv} stroke="#5a6b80" strokeWidth="0.6" />
+          <ellipse cx={tu} cy={tv} rx="2.4" ry="1.2" fill="#ffffff" stroke="#c9b98f" strokeWidth="0.4" />
+          <path d={`M${pu - 5.5} ${pv + 2} Q${pu} ${pv - 3.5} ${pu + 5.5} ${pv + 2} Z`} fill={i === 1 ? "#fdc72f" : "#d64534"} />
+        </g>
+      );
+    });
+    return <g>{parts}</g>;
+  }
   const wall = s.wall || (s.kind === "play" ? "#fff1c4" : s.kind === "heritage" ? "#f7f1df" : PALETTE.wall);
   const roof = s.kind === "play" ? "#fdc72f" : s.kind === "heritage" ? "#c9b98f" : PALETTE.roof;
   const main = { x, y, w: s.w, d: s.d, h: s.h, main: true };
@@ -169,6 +196,17 @@ function Building({ place }) {
     parts.push(<polygon key="pf" points={poly([x0 + 7, y0 - 7, 12.2], [x0 + s.w - 7, y0 - 7, 12.2], [x0 + s.w - 7, y0 - 7, 14], [x0 + 7, y0 - 7, 14])} fill={PALETTE.accent} />);
     const bw = s.w * 0.84;
     parts.push(<Signboard key="sg" x0={x0} y0={y0} along={(s.w - bw) / 2} width={bw} top={s.h - 2.6} height={6} text={sign} />);
+  }
+  if (s.medical) {
+    // red-cross sign standing on the roof
+    const [u, v] = iso(x - s.w * 0.15, y, s.h + 7);
+    parts.push(
+      <g key="rx">
+        <rect x={u - 6} y={v - 6} width="12" height="12" rx="2" fill="#ffffff" stroke="#d64534" strokeWidth="1" />
+        <rect x={u - 1.6} y={v - 4.4} width="3.2" height="8.8" fill="#d64534" />
+        <rect x={u - 4.4} y={v - 1.6} width="8.8" height="3.2" fill="#d64534" />
+      </g>
+    );
   }
   if (s.kind !== "play" && s.kind !== "glass") {
     parts.push(<Box key="ru" x={x + s.w * 0.2} y={y + s.d * 0.15} w={9} d={7} h={3.5} z={s.h} wall="#eef2f7" roof="#d5dde8" windows={false} />);
